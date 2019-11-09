@@ -1,0 +1,11 @@
+11/8/2019 - 8:00 p.m.
+I put in the file folders for HTML, CSS, and the Javascript as well as 5 html files, 
+a rough index page (I have not look at the page only wrote the index, I am not 
+sure if it works properly), and a page for each of the four test. The anagram_solver 
+page has some of the pseudo code for the function in it already, and thoughts on how 
+we could store the anagrams. The other 3 files are just html templates all 5 html file
+head elements are set for bootstrap use but not sure we really need bootstrap. The CSS 
+and Javascript files only have readme files in there currently and those files only 
+that that they are the readme files and only exist for github to upload the files. I 
+don't know if they are really necessarcy but felt like it is needed for some reason.
+ 
