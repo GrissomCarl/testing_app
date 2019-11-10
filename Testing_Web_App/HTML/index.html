@@ -4,25 +4,28 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+
 </head>
 
 <body>
-    <div name='main'>
+    <div id='main'>
         <div name='intro'>
             <p>
-                Welcome and thank you for testing our cognitive test application.
+                Welcome and thank you for testing our test application.
                 You will be presented with four types of tests and two difficulty levels.
             </p>
             <p>
-                Testing will begin by testing your ability to solve annagrams.
-                An Anagram is a word, phrase, or name formed by rearranging the letters of another, such as cinema,
-                formed from iceman.
-                When you are ready click the Begin button.
+                Testing will include solving anagrams, determining if a number
+                is higher or lower than another, repetedly typing a sequence, and clicking
+                on random boxes.
             </p>
-            <form action="anagramsolver.html">
+            <form name='dom_hand' action="box_clicker.html">
+                Please select your dominant hand. <br>
+                <input type="radio" name="dom_hand" id="left" value='left'>
+                <label for="left">Left Hand</label> <br>
+                <input type="radio" name="dom_hand" id="right" value='right'>
+                <label for="right">Right Hand</label> <br>
+                When you are ready to start click the <b>Begin</b> button. <br>
                 <input type="submit" value="Begin" />
             </form>
         </div>
