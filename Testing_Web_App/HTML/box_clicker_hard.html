@@ -8,17 +8,23 @@
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+  <script src="../Javascrit/box_clicker.js"></script>
   <title>Document</title>
+  <style>
+    #hitbox {
+      position: absolute;
+    }
+  </style>
 </head>
 
 <body>
-  <div name='main'>
+  <div id='main'>
     <p>In this test you will be clicking on the boxes that appear on the screen.</p>
-    <p><h2>Please use your non dominatnt hand.</h2></p>
+    <p>
+      <h2>Please use your non dominatnt hand.</h2>
+    </p>
     <p>When you are ready to start press the Start button.</p>
-    <form action="button_clicker_hard">
-      <input type="button" value="Start">
-    </form>
+    <button onclick="run_box_clicker_hard();">Start</button>
   </div>
 </body>
 
