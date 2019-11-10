@@ -4,6 +4,7 @@
 */
 
 var functionCount = 0;
+var startTimes = [];
 
 function box_clicker_easy() {
     var doc = document.getElementById('main');
@@ -38,17 +39,18 @@ function box_clicker_hard() {
 }
 
 function run_box_clicker_hard() {
+    storeTime();
     box_clicker_hard();
 
-    (function () {
-        document.getElementById('hitbox').style.height = '100px';
-    })();
-
-    (function () {
-        document.getElementById('hitbox').style.width = '100px';
-    })();
-
     if (functionCount < 11) {
+        (function () {
+            document.getElementById('hitbox').style.height = '100px';
+        })();
+
+        (function () {
+            document.getElementById('hitbox').style.width = '100px';
+        })();
+
         (function () {
             document.getElementById('hitbox').style.top = Math.random() * (window.innerHeight - 100) + 'px';
         })();
@@ -61,7 +63,9 @@ function run_box_clicker_hard() {
 }
 
 function run_box_clicker_easy() {
+    storeTime();
     box_clicker_easy();
+
     if (functionCount < 11) {
         (function () {
             document.getElementById('hitbox').style.height = '400px';
@@ -80,4 +84,10 @@ function run_box_clicker_easy() {
         })();
 
     }
+}
+
+function storeTime() {
+    var currentTime = new Date();
+    var time = currentTime.getTime();
+    startTimes.push(time);
 }
