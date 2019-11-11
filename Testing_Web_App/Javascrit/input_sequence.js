@@ -14,7 +14,7 @@ function timer_count() {
         clearInterval(counter);
         doc = document.getElementById('main');
         let userInput = document.getElementById('sequence').value;
-        console.log(userInput);
+        // need to save userInput to a file for later
         content = 'You have completed, click on the <b>Next</b> button to continue';
         content += '<br>';
         content += "<button id='continue' onclick='location.href = \"index.html\";''>Next</button>";
