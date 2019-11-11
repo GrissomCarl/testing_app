@@ -1,7 +1,10 @@
-var count = 90;
+var count = 10;
 var counter;
+var doc;
+var content;
 
 function timer_start(){
+    document.getElementById("timer").innerHTML="Timer: " + count;
     counter = setInterval(timer_count, 1000);
 }
 
@@ -9,11 +12,22 @@ function timer_count() {
     count--;
     if (count <= 0) {
         clearInterval(counter);
-        var doc = document.getElementById('main');
-        let content = 'You have completed, click on the <b>Next</b> button to continue';
+        doc = document.getElementById('main');
+        let userInput = document.getElementById('sequence').value;
+        // need to save userInput to a file for later
+        content = 'You have completed, click on the <b>Next</b> button to continue';
         content += '<br>';
         content += "<button id='continue' onclick='location.href = \"index.html\";''>Next</button>";
         doc.innerHTML = content;
     }
     document.getElementById("timer").innerHTML="Timer: " + count;
+}
+
+function run_input_sequence() {
+    timer_start();
+    doc = document.getElementById('main');
+    content = 'Sequence: easy';
+    content += '<br>';
+    content += '<textarea id="sequence" rows="15" cols="100" autofocus/>';
+    doc.innerHTML = content;
 }
