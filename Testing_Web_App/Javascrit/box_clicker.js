@@ -1,6 +1,6 @@
 
 /*
-   needs to have timing measured    
+     
 */
 
 var functionCount = 0;
