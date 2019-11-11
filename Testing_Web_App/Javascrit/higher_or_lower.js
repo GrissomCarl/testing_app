@@ -3,6 +3,7 @@ var counter;
 var doc;
 var content;
 var iter = 0;
+var startTimes = [];
 
 function timer_start(){
     document.getElementById("timer").innerHTML="Timer: " + count;
@@ -25,6 +26,7 @@ function timer_count() {
 function run_higher_lower_easy() {
     let given = [5, 9, 4, 13, 54, 6, 27, 11, 31, 7];
     let compare = [20, 1, 16, 3, 17, 19, 8, 29, 14, 100];
+    storeTime();
 
     doc = document.getElementById('main');
     if(iter < given.length - 1){
@@ -56,6 +58,7 @@ function run_higher_lower_easy() {
 function run_higher_lower_hard() {
     let given = [5, 9, 4, 13, 54, 6, 27, 11, 31, 7];
     let compare = [4, 10, 5, 15, 55, 5, 29, 10, 30, 8];
+    storeTime();
 
     doc = document.getElementById('main');
     if(iter < given.length){
@@ -74,4 +77,10 @@ function run_higher_lower_hard() {
     doc.innerHTML = content;
     iter++;
 
+}
+
+function storeTime() {
+    var currentTime = new Date();
+    var time = currentTime.getTime();
+    startTimes.push(time);
 }
