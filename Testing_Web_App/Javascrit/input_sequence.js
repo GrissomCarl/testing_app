@@ -1,4 +1,4 @@
-var count = 10;
+var count = 90;
 var counter;
 var doc;
 var content;

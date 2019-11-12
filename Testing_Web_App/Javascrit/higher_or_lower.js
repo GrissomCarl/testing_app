@@ -4,6 +4,8 @@ var doc;
 var content;
 var iter = 0;
 var startTimes = [];
+var answersEasy = [];
+var answersHard = [];
 
 function timer_start(){
     document.getElementById("timer").innerHTML="Timer: " + count;
@@ -34,18 +36,22 @@ function run_higher_lower_easy() {
         content += '<br>';
         content += given[iter] + ' || ' + compare[iter];
         content += '<br>';
-        content += "<button id='higher' onclick='run_higher_lower_easy();'>Higher</button>";
-        content += "<button id='lower' onclick='run_higher_lower_easy();'>Lower</button>";
+        // content += "<form onsubmit='run_higher_lower_hard(); storeAnswer(this);'>";
+        content += "<button id='higher' value='h' onclick='run_higher_lower_easy(); storeAnswerEasy(this);'>Higher</button>";
+        content += "<button id='lower' value='l' onclick='run_higher_lower_easy(); storeAnswerEasy(this);'>Lower</button>";
+        // content += '</form>';
     }
     else {
         content = 'Please pick whether the 2nd number is higher or lower';
         content += '<br>';
         content += given[iter] + ' || ' + compare[iter];
         content += '<br>';
-        content += "<button id='higher' onclick='run_higher_lower_hard();'>Higher</button>";
-        content += "<button id='lower' onclick='run_higher_lower_hard();'>Lower</button>";
+        // content += "<form onsubmit='run_higher_lower_hard(); storeAnswer(this);'>";
+        content += "<button id='higher' value='h' onclick='run_higher_lower_hard(); storeAnswerEasy(this);'>Higher</button>";
+        content += "<button id='lower' value='l' onclick='run_higher_lower_hard(); storeAnswerEasy(this);'>Lower</button>";
+        // content += '</form>';
 
-        iter = 0;
+        iter = -1;
         // content = 'You have completed, click on the <b>Next</b> button to continue';
         // content += '<br>';
         // content += "<button id='continue' onclick='location.href = \"index.html\";''>Next</button>";
@@ -66,8 +72,10 @@ function run_higher_lower_hard() {
         content += '<br>';
         content += given[iter] + ' || ' + compare[iter];
         content += '<br>';
-        content += "<button id='higher' onclick='run_higher_lower_hard();'>Higher</button>";
-        content += "<button id='lower' onclick='run_higher_lower_hard();'>Lower</button>";
+        // content += "<form onsubmit='run_higher_lower_hard(); storeAnswer(this);'>";
+        content += "<button id='higher' value='h' onclick='run_higher_lower_hard(); storeAnswerHard(this);'>Higher</button>";
+        content += "<button id='lower' value='l' onclick='run_higher_lower_hard(); storeAnswerHard(this);'>Lower</button>";
+        // content += '</form>';
     }
     else {
         content = 'You have completed, click on the <b>Next</b> button to continue';
@@ -83,4 +91,16 @@ function storeTime() {
     var currentTime = new Date();
     var time = currentTime.getTime();
     startTimes.push(time);
+}
+
+function storeAnswerEasy(btn) {
+    let val = btn.value;
+    answersEasy.push(val);
+    console.log(answersEasy);
+}
+
+function storeAnswerHard(btn) {
+    let val = btn.value;
+    answersHard.push(val);
+    console.log(answersHard);
 }
