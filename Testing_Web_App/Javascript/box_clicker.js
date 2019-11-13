@@ -10,7 +10,7 @@ function box_clicker_easy() {
     var doc = document.getElementById('main');
     var content = '';
     functionCount++;
-    if (functionCount < 11) {
+    if (functionCount < 2) {
         content = "<button id='hitbox' onclick='run_box_clicker_easy();'>"
             + functionCount + "</button>";
 
@@ -26,14 +26,14 @@ function box_clicker_hard() {
     var doc = document.getElementById('main');
     var content = '';
     functionCount++;
-    if (functionCount < 11) {
+    if (functionCount < 2) {
         content = "<button id='hitbox' onclick='run_box_clicker_hard();'>"
             + functionCount + "</button>";
 
     } else {
         content = 'You have completed, click on the <b>Next</b> button to continue';
         content += '<br>';
-        content += "<button id='continue' onclick='location.href = \"index.html\";''>Next</button>";
+        content += "<button id='continue' onclick='location.href = \"finished.html\";''>Next</button>";
     }
     doc.innerHTML = content;
 }
@@ -42,7 +42,7 @@ function run_box_clicker_hard() {
     storeTime();
     box_clicker_hard();
 
-    if (functionCount < 11) {
+    if (functionCount < 2) {
         (function () {
             document.getElementById('hitbox').style.height = '100px';
         })();
@@ -66,7 +66,7 @@ function run_box_clicker_easy() {
     storeTime();
     box_clicker_easy();
 
-    if (functionCount < 11) {
+    if (functionCount < 2) {
         (function () {
             document.getElementById('hitbox').style.height = '400px';
         })();

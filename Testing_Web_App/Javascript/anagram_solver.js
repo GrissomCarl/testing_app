@@ -5,11 +5,11 @@ var iter = 0;
 var hasBegun = false;
 
 function anagram_easy() {
-  if (iter >= 10) {
+  if (iter < 2) {
     if (hasBegun == false) {
       hasBegun = true;
       storeTime();
-      display_anagram(anagram_list_easy[iter]);
+      display_anagram_easy(anagram_list_easy[iter]);
     } else { // hasBegun is true
       var input = document.getElementById('anagram').value;
       var correct = (input === anagram_solution_easy[iter]);
@@ -17,10 +17,10 @@ function anagram_easy() {
         console.log(correct);
         storeTime();
         iter++;
-        display_anagram(anagram_list_easy[iter]);
+        display_anagram_easy(anagram_list_easy[iter]);
       } else {
         console.log(correct);
-        display_anagram(anagram_list_easy[iter]);
+        display_anagram_easy(anagram_list_easy[iter]);
       }
     }
   } else {
@@ -28,34 +28,37 @@ function anagram_easy() {
     hasBegun = false;
     let doc = document.getElementById('main');
     content = '<p>You have completed this exercise. Thank You. Please press the Start button. To continue.</p>';
-    content += '<button onclick="anagram_hard());">Start</button>;'
+    content += '<button onclick="location.href=\'anagram_solver_hard.html\';">Start</button>'
     doc.innerHTML = content;
   }
 }
 
 function anagram_hard() {
-  if (iter >= 10) {
+  if (iter < 2) {
     if (hasBegun == false) {
       hasBegun = true;
       storeTime();
-      display_anagram(anagram_list_easy[iter]);
+      display_anagram_hard(anagram_list_hard[iter]);
     } else { // hasBegun is true
       var input = document.getElementById('anagram').value;
-      var correct = (input === anagram_solution_easy[iter]);
+      var correct = (input === anagram_solution_hard[iter]);
       if (correct) {
         console.log(correct);
         storeTime();
         iter++;
-        display_anagram(anagram_list_easy[iter]);
+        display_anagram_hard(anagram_list_hard[iter]);
       } else {
         console.log(correct);
-        display_anagram(anagram_list_easy[iter]);
+        display_anagram_hard(anagram_list_hard[iter]);
       }
     }
   } else {
+    iter = 0;
+    hasBegun = false;
     let doc = document.getElementById('main');
-    content = '<p>You have completed this exercise. Thank You. Please press the Start button. To continue.</p>';
-    content += '<button onclick="anagram_hard());">Start</button>;'
+    content = '<p>You have completed this exercise. Thank You.</p><p>Please press the Start button. To continue.</p>';
+    content += '<button onclick="location.href=\'higher_or_lower.html\';">Start</button>';
+    doc.innerHTML = content;
   }
 }
 
@@ -117,9 +120,17 @@ function storeTime() {
   startTimes.push(time);
 }
 
-function display_anagram(word) {
+function display_anagram_easy(word) {
   var doc = document.getElementById('main')
   var content = '<form onsubmit="anagram_easy();">';
+  content += word;
+  content += '<input type="text" id="anagram"></form>';
+  doc.innerHTML = content;
+}
+
+function display_anagram_hard(word) {
+  var doc = document.getElementById('main')
+  var content = '<form onsubmit="anagram_hard();">';
   content += word;
   content += '<input type="text" id="anagram"></form>';
   doc.innerHTML = content;
