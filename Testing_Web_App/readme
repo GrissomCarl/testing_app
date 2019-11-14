@@ -1,3 +1,16 @@
+11/13/2019 - 2:00 p.m.
+all four "tests" are complete with easy and hard versions. 
+The entire project is currently done in a "WET" (Write Everything Twice) style, 
+as opposed to a "DRY" style. Revision of the code to a dry style and dynamic page
+styling should be considered if this is contuniued in the future.
+
+TODO: get backend that save and processes the collected timing data.
+TODO: send cues to another computer that can signal the actor and NAO
+ 
+
+
+
+
 11/8/2019 - 8:00 p.m.
 I put in the file folders for HTML, CSS, and the Javascript as well as 5 html files, 
 a rough index page (I have not look at the page only wrote the index, I am not 
