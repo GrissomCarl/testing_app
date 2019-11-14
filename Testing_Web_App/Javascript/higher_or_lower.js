@@ -47,8 +47,8 @@ function run_higher_lower_easy() {
         content += given[iter] + ' || ' + compare[iter];
         content += '<br>';
         // content += "<form onsubmit='run_higher_lower_hard(); storeAnswer(this);'>";
-        content += "<button id='higher' value='h' onclick='run_higher_lower_hard(); storeAnswerEasy(this);'>Higher</button>";
-        content += "<button id='lower' value='l' onclick='run_higher_lower_hard(); storeAnswerEasy(this);'>Lower</button>";
+        content += "<button id='higher' value='h' onclick='location.href = \"higher_or_lower_hard.html\"; storeAnswerEasy(this);'>Higher</button>";
+        content += "<button id='lower' value='l' onclick='location.href = \"higher_or_lower_hard.html\"; storeAnswerEasy(this);'>Lower</button>";
         // content += '</form>';
 
         iter = -1;
