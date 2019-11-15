@@ -24,10 +24,19 @@ function timer_count() {
     document.getElementById("timer").innerHTML="Timer: " + count;
 }
 
-function run_input_sequence() {
+function run_input_sequence_easy() {
     timer_start();
     doc = document.getElementById('main');
     content = 'Sequence: easy';
+    content += '<br>';
+    content += '<textarea id="sequence" rows="15" cols="100" autofocus/>';
+    doc.innerHTML = content;
+}
+
+function run_input_sequence_hard() {
+    timer_start();
+    doc = document.getElementById('main');
+    content = 'Sequence: hard';
     content += '<br>';
     content += '<textarea id="sequence" rows="15" cols="100" autofocus/>';
     doc.innerHTML = content;
