@@ -3,6 +3,7 @@
 var startTimes = [];
 var iter = 0;
 var hasBegun = false;
+var audio = new Audio('../Sounds/Chime.mp3');
 
 function anagram_easy() {
   if (iter < 2) {

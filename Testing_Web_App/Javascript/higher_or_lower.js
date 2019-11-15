@@ -6,6 +6,7 @@ var iter = 0;
 var startTimes = [];
 var answersEasy = [];
 var answersHard = [];
+var audio = new Audio('../Sounds/Chime.mp3');
 
 function timer_start() {
     document.getElementById("timer").innerHTML = "Timer: " + count;

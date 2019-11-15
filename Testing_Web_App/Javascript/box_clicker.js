@@ -5,6 +5,7 @@
 
 var functionCount = 0;
 var startTimes = [];
+var audio = new Audio('../Sounds/Chime.mp3');
 
 function box_clicker_easy() {
     var doc = document.getElementById('main');

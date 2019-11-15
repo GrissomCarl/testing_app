@@ -2,6 +2,7 @@ var count = 90;
 var counter;
 var doc;
 var content;
+var audio = new Audio('../Sounds/Chime.mp3');
 
 function timer_start(){
     document.getElementById("timer").innerHTML="Timer: " + count;
