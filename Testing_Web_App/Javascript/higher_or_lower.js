@@ -1,5 +1,5 @@
-var count = 90;
-var counter;
+// var count = 90;
+// var counter;
 var doc;
 var content;
 var iter = 0;
@@ -8,23 +8,23 @@ var answersEasy = [];
 var answersHard = [];
 var audio = new Audio('../Sounds/Chime.mp3');
 
-function timer_start() {
-    document.getElementById("timer").innerHTML = "Timer: " + count;
-    counter = setInterval(timer_count, 1000);
-}
+// function timer_start() {
+//     document.getElementById("timer").innerHTML = "Timer: " + count;
+//     counter = setInterval(timer_count, 1000);
+// }
 
-function timer_count() {
-    count--;
-    if (count <= 0) {
-        clearInterval(counter);
-        doc = document.getElementById('main');
-        content = 'You have run out of time, click on the <b>Next</b> button to continue';
-        content += '<br>';
-        content += "<button id='continue' onclick='location.href = \"index.html\";''>Next</button>";
-        doc.innerHTML = content;
-    }
-    document.getElementById("timer").innerHTML = "Timer: " + count;
-}
+// function timer_count() {
+//     count--;
+//     if (count <= 0) {
+//         clearInterval(counter);
+//         doc = document.getElementById('main');
+//         content = 'You have run out of time, click on the <b>Next</b> button to continue';
+//         content += '<br>';
+//         content += "<button id='continue' onclick='location.href = \"index.html\";''>Next</button>";
+//         doc.innerHTML = content;
+//     }
+//     document.getElementById("timer").innerHTML = "Timer: " + count;
+// }
 
 function run_higher_lower_easy() {
     let given = [5, 9, 4, 13, 54, 6, 27, 11, 31, 7];
