@@ -1,4 +1,4 @@
-var count = 90;
+var count = 10;
 var counter;
 var doc;
 var content;
@@ -18,7 +18,7 @@ function timer_count() {
         // need to save userInput to a file for later
         content = 'You have completed, click on the <b>Next</b> button to continue';
         content += '<br>';
-        content += "<button id='continue' onclick='location.href = \"index.html\";''>Next</button>";
+        content += "<button id='continue' onclick='location.href = \"input_sequence_hard.html\";''>Next</button>";
         doc.innerHTML = content;
     }
     document.getElementById("timer").innerHTML="Timer: " + count;
@@ -28,15 +28,6 @@ function run_input_sequence_easy() {
     timer_start();
     doc = document.getElementById('main');
     content = 'Sequence: easy';
-    content += '<br>';
-    content += '<textarea id="sequence" rows="15" cols="100" autofocus/>';
-    doc.innerHTML = content;
-}
-
-function run_input_sequence_hard() {
-    timer_start();
-    doc = document.getElementById('main');
-    content = 'Sequence: hard';
     content += '<br>';
     content += '<textarea id="sequence" rows="15" cols="100" autofocus/>';
     doc.innerHTML = content;

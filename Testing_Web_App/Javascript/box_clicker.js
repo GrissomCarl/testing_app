@@ -34,7 +34,7 @@ function box_clicker_hard() {
     } else {
         content = 'You have completed, click on the <b>Next</b> button to continue';
         content += '<br>';
-        content += "<button id='continue' onclick='location.href = \"finished.html\";''>Next</button>";
+        content += "<button id='continue' onclick='location.href = \"input_sequence.html\";''>Next</button>";
     }
     doc.innerHTML = content;
 }
