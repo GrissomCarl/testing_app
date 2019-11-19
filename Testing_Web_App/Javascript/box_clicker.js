@@ -1,7 +1,14 @@
+/******************************************************************************
+ * 	Author:
+ * 	Date:
+ * 	Filename:
+ * 	Project:
+ * 
+ * 	Description:
+ * 
+ * 
+ *****************************************************************************/
 
-/*
-     
-*/
 
 var functionCount = 0;
 var startTimes = [];
@@ -11,7 +18,7 @@ function box_clicker_easy() {
     var doc = document.getElementById('main');
     var content = '';
     functionCount++;
-    if (functionCount < 2) {
+    if (functionCount < totalCount) {
         content = "<button id='hitbox' onclick='run_box_clicker_easy();'>"
             + functionCount + "</button>";
 
@@ -27,7 +34,7 @@ function box_clicker_hard() {
     var doc = document.getElementById('main');
     var content = '';
     functionCount++;
-    if (functionCount < 2) {
+    if (functionCount < totalCount) {
         content = "<button id='hitbox' onclick='run_box_clicker_hard();'>"
             + functionCount + "</button>";
 
@@ -43,7 +50,7 @@ function run_box_clicker_hard() {
     storeTime();
     box_clicker_hard();
 
-    if (functionCount < 2) {
+    if (functionCount < totalCount) {
         (function () {
             document.getElementById('hitbox').style.height = '100px';
         })();
@@ -60,6 +67,9 @@ function run_box_clicker_hard() {
             document.getElementById('hitbox').style.left = Math.random() * (window.innerWidth - 100) + 'px';
         })();
 
+    }   else {
+        id = localStorage.getItem('sessionId') + '_box_clicker_hard'
+        save_startTimes_list(id, startTimes);
     }
 }
 
@@ -67,7 +77,7 @@ function run_box_clicker_easy() {
     storeTime();
     box_clicker_easy();
 
-    if (functionCount < 2) {
+    if (functionCount < totalCount) {
         (function () {
             document.getElementById('hitbox').style.height = '400px';
         })();
@@ -84,11 +94,9 @@ function run_box_clicker_easy() {
             document.getElementById('hitbox').style.left = Math.random() * (window.innerWidth - 400) + 'px';
         })();
 
+    }   else {
+        id = localStorage.getItem('sessionId') + '_box_clicker_easy'
+        save_startTimes_list(id, startTimes);
     }
 }
 
-function storeTime() {
-    var currentTime = new Date();
-    var time = currentTime.getTime();
-    startTimes.push(time);
-}

@@ -1,3 +1,13 @@
+/******************************************************************************
+ * 	Author:
+ * 	Date:
+ * 	Filename:
+ * 	Project:
+ * 
+ * 	Description:
+ * 
+ * 
+ *****************************************************************************/
 
 
 var startTimes = [];
@@ -9,6 +19,7 @@ function anagram_easy() {
   if (iter < 2) {
     if (hasBegun == false) {
       hasBegun = true;
+      createSession();
       storeTime();
       display_anagram_easy(anagram_list_easy[iter]);
     } else { // hasBegun is true
@@ -27,9 +38,11 @@ function anagram_easy() {
   } else {
     iter = 0;
     hasBegun = false;
+    id = localStorage.getItem('sessionId') + '_easy_anagram'
+    save_startTimes_list(id, startTimes);
     let doc = document.getElementById('main');
     content = '<p>You have completed this exercise. Thank You. Please press the Start button. To continue.</p>';
-    content += '<button onclick="location.href=\'anagram_solver_hard.html\';">Start</button>'
+    content += '<button onclick="location.href=\'anagram_solver_hard.html\';">Start</button>'; 
     doc.innerHTML = content;
   }
 }
@@ -56,6 +69,8 @@ function anagram_hard() {
   } else {
     iter = 0;
     hasBegun = false;
+    id = localStorage.getItem('sessionId') + '_hard_anagram'
+    save_startTimes_list(id, startTimes);
     let doc = document.getElementById('main');
     content = '<p>You have completed this exercise. Thank You.</p><p>Please press the Start button. To continue.</p>';
     content += '<button onclick="location.href=\'higher_or_lower.html\';">Start</button>';
@@ -136,3 +151,5 @@ function display_anagram_hard(word) {
   content += '<input type="text" id="anagram"></form>';
   doc.innerHTML = content;
 }
+
+

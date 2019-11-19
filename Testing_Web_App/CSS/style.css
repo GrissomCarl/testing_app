@@ -1,0 +1,13 @@
+#hitbox {
+    position: absolute;
+  }
+
+#main {
+    width:80%;
+    text-align: center;
+}
+
+#timer {
+    text-align: center; 
+    font-weight: bold;
+}

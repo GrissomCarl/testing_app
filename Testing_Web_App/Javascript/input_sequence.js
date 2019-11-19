@@ -1,3 +1,16 @@
+/******************************************************************************
+ * 	Author:
+ * 	Date:
+ * 	Filename:
+ * 	Project:
+ * 
+ * 	Description:
+ * 
+ * 
+ *****************************************************************************/
+
+
+
 var count = 10;
 var counter;
 var doc;
@@ -15,8 +28,8 @@ function timer_count() {
         clearInterval(counter);
         doc = document.getElementById('main');
         let userInput = document.getElementById('sequence').value;
-        // need to save userInput to a file for later
-        content = 'You have completed, click on the <b>Next</b> button to continue';
+        id = localStorage.getItem('sessionId') + '_sequence_easy';
+        save_startTimes_list(id, userInput);        content = 'You have completed, click on the <b>Next</b> button to continue';
         content += '<br>';
         content += "<button id='continue' onclick='location.href = \"input_sequence_hard.html\";''>Next</button>";
         doc.innerHTML = content;

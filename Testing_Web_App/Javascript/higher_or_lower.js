@@ -1,3 +1,16 @@
+/******************************************************************************
+ * 	Author:
+ * 	Date:
+ * 	Filename:
+ * 	Project:
+ * 
+ * 	Description:
+ * 
+ * 
+ *****************************************************************************/
+
+
+
 // var count = 90;
 // var counter;
 var doc;
@@ -43,6 +56,8 @@ function run_higher_lower_easy() {
         // content += '</form>';
     }
     else {
+        id = localStorage.getItem('sessionId') + '_higher_lower_easy';
+        save_startTimes_list(id, answersEasy);
         content = 'Please pick whether the 2nd number is higher or lower';
         content += '<br>';
         content += given[iter] + ' || ' + compare[iter];
@@ -79,6 +94,8 @@ function run_higher_lower_hard() {
         // content += '</form>';
     }
     else {
+        id = localStorage.getItem('sessionId') + '_higher_lower_hard';
+        save_startTimes_list(id, answersHard);
         content = 'You have completed, click on the <b>Next</b> button to continue';
         content += '<br>';
         content += "<button id='continue' onclick='location.href = \"box_clicker.html\";''>Next</button>";
@@ -86,12 +103,6 @@ function run_higher_lower_hard() {
     doc.innerHTML = content;
     iter++;
 
-}
-
-function storeTime() {
-    var currentTime = new Date();
-    var time = currentTime.getTime();
-    startTimes.push(time);
 }
 
 function storeAnswerEasy(btn) {
