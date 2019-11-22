@@ -15,27 +15,35 @@ var iter = 0;
 var hasBegun = false;
 var audio = new Audio('../Sounds/Chime.mp3');
 
+
+function display_anagram(list, iter) {
+  var doc = document.getElementById('main')
+  var content = '<form onsubmit="anagram_easy();">';
+  content += Object.keys(list)[iter];
+  content += ': <input type="text" id="anagram" autofocus autocomplete="off" ></form>';
+  doc.innerHTML = content;
+}
+
 function anagram_easy() {
-  if (iter < 2) {
-    if (hasBegun == false) {
+  let list = anagram_list_3;
+  if (hasBegun == false) {
       hasBegun = true;
       createSession();
       storeTime();
-      display_anagram_easy(anagram_list_easy[iter]);
-    } else { // hasBegun is true
-      var input = document.getElementById('anagram').value;
-      var correct = (input === anagram_solution_easy[iter]);
-      if (correct) {
-        console.log(correct);
-        storeTime();
-        iter++;
-        display_anagram_easy(anagram_list_easy[iter]);
-      } else {
-        console.log(correct);
-        display_anagram_easy(anagram_list_easy[iter]);
-      }
+      display_anagram(list, iter);
+  } else { 
+    // check if answer is correct
+    let doc = document.getElementById('anagram');
+    var correct = (doc.value === list[Object.keys(list)[iter]]);
+    if (correct) {
+      storeTime();
+      iter++;
     }
+  }
+  if (iter < totalCount) { // check if list is completed
+    display_anagram(list, iter);
   } else {
+    // test is complete reset values output complete content
     iter = 0;
     hasBegun = false;
     id = localStorage.getItem('sessionId') + '_easy_anagram'
@@ -48,25 +56,23 @@ function anagram_easy() {
 }
 
 function anagram_hard() {
-  if (iter < 2) {
-    if (hasBegun == false) {
-      hasBegun = true;
-      storeTime();
-      display_anagram_hard(anagram_list_hard[iter]);
+  let list = anagram_list_5;
+  if (hasBegun == false) {
+    hasBegun = true;
+    storeTime();
+    display_anagram(list, iter);
     } else { // hasBegun is true
-      var input = document.getElementById('anagram').value;
-      var correct = (input === anagram_solution_hard[iter]);
-      if (correct) {
-        console.log(correct);
-        storeTime();
-        iter++;
-        display_anagram_hard(anagram_list_hard[iter]);
-      } else {
-        console.log(correct);
-        display_anagram_hard(anagram_list_hard[iter]);
-      }
+      let doc = document.getElementById('anagram');
+      var correct = (doc.value === list[Object.keys(list)[iter]]);
+    if (correct) {
+      storeTime();
+      iter++;
     }
-  } else {
+  } 
+  if (iter < totalCount) {
+    display_anagram(list, iter);
+  }
+  else {
     iter = 0;
     hasBegun = false;
     id = localStorage.getItem('sessionId') + '_hard_anagram'
@@ -78,31 +84,57 @@ function anagram_hard() {
   }
 }
 
-const anagram_list_easy = [
-  'how',
-  'gel',
-  'dam',
-  'dad',
-  'nap',
-  'opt',
-  'rat',
-  'sue',
-  'ten',
-  'yap'
-];
+const anagram_list_3 = {
+  'how': 'who', 
+  'gel': 'leg', 
+  'dam': 'mad', 
+  'dad': 'add', 
+  'nap': 'pan', 
+  'ape': 'pea', 
+  'rat': 'tar', 
+  'sue': 'use', 
+  'ten': 'net', 
+  'yap': 'pay'
+};
 
-const anagram_solution_easy = [
-  'who',
-  'leg',
-  'mad',
-  'add',
-  'pan',
-  'top',
-  'tar',
-  'use',
-  'net',
-  'pay'
-]
+const anagram_list_4 = {
+  'bury': 'ruby',
+  'care': 'race',
+  'doom': 'mood',
+  'flog': 'golf',
+  'hate': 'heat',
+  'icon': 'coin',
+  'leak': 'lake',
+  'tool': 'loot',
+  'mean': 'name',
+  'cape': 'pace'
+};
+
+const anagram_list_5 = {
+  'beign': 'begin',
+  'cents': 'scent',
+  'screw': 'crews',
+  'glare': 'large',
+  'eager': 'agree',
+  'great': 'grate',
+  'death': 'hated',
+  'licks': 'slick',
+  'rules': 'lures',
+  'peaks': 'speak'
+};
+
+const anagram_list_6 = {
+  'comics': 'cosmic',
+  'dealer': 'leader',
+  'expect': 'except',
+  'former': 'reform',
+  'heater': 'reheat',
+  'maples': 'sample',
+  'nights': 'things',
+  'canoes': 'oceans',
+  'citrus': 'rustic',
+  'fringe': 'finger'
+};
 
 const anagram_list_hard = [
   'comics',
@@ -130,26 +162,29 @@ const anagram_solution_hard = [
   'citrus'
 ];
 
-function storeTime() {
-  var currentTime = new Date();
-  var time = currentTime.getTime();
-  startTimes.push(time);
-}
+const anagram_list_easy = [
+  'how',
+  'gel',
+  'dam',
+  'dad',
+  'nap',
+  'ape',
+  'rat',
+  'sue',
+  'ten',
+  'yap'
+];
 
-function display_anagram_easy(word) {
-  var doc = document.getElementById('main')
-  var content = '<form onsubmit="anagram_easy();">';
-  content += word;
-  content += '<input type="text" id="anagram"></form>';
-  doc.innerHTML = content;
-}
-
-function display_anagram_hard(word) {
-  var doc = document.getElementById('main')
-  var content = '<form onsubmit="anagram_hard();">';
-  content += word;
-  content += '<input type="text" id="anagram"></form>';
-  doc.innerHTML = content;
-}
-
+const anagram_solution_easy = [
+  'who',
+  'leg',
+  'mad',
+  'add',
+  'pan',
+  'pea',
+  'tar',
+  'use',
+  'net',
+  'pay'
+];
 

@@ -5,9 +5,16 @@
 #main {
     width:80%;
     text-align: center;
+    margin: 50px;
+    font-size: 2em;
 }
 
 #timer {
     text-align: center; 
     font-weight: bold;
+}
+
+button {
+    padding: 15px 32px;
+    font-size: 1em;
 }

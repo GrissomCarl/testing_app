@@ -9,7 +9,8 @@
  * 
  *****************************************************************************/
 
-var totalCount = 5;
+var totalCount = 10;
+var timerLength = 30;
 
 function createSession(){
 	var sessionId;
