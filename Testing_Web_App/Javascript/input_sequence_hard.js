@@ -9,22 +9,19 @@
  * 
  *****************************************************************************/
 
-
-
-var timeLength = 10;
 var counter;
 var doc;
 var content;
 var audio = new Audio('../Sounds/Chime.mp3');
 
 function timer_start(){
-    document.getElementById("timer").innerHTML="Timer: " + timeLength;
+    document.getElementById("timer").innerHTML="Timer: " + timerLength;
     counter = setInterval(timer_count, 1000);
 }
 
 function timer_count() {
-    timeLength--;
-    if (timeLength <= 0) {
+    timerLength--;
+    if (timerLength <= 0) {
         clearInterval(counter);
         doc = document.getElementById('main');
         let userInput = document.getElementById('sequence').value;
@@ -35,7 +32,7 @@ function timer_count() {
         content += "<button id='continue' onclick='location.href = \"finished.html\";''>Next</button>";
         doc.innerHTML = content;
     }
-    document.getElementById("timer").innerHTML="Timer: " + timeLength;
+    document.getElementById("timer").innerHTML="Timer: " + timerLength;
 }
 
 function run_input_sequence_hard() {

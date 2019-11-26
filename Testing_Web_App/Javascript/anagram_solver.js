@@ -16,9 +16,17 @@ var hasBegun = false;
 var audio = new Audio('../Sounds/Chime.mp3');
 
 
-function display_anagram(list, iter) {
+function display_anagram_easy(list, iter) {
   var doc = document.getElementById('main')
   var content = '<form onsubmit="anagram_easy();">';
+  content += Object.keys(list)[iter];
+  content += ': <input type="text" id="anagram" autofocus autocomplete="off" ></form>';
+  doc.innerHTML = content;
+}
+
+function display_anagram_hard(list, iter) {
+  var doc = document.getElementById('main')
+  var content = '<form onsubmit="anagram_hard();">';
   content += Object.keys(list)[iter];
   content += ': <input type="text" id="anagram" autofocus autocomplete="off" ></form>';
   doc.innerHTML = content;
@@ -30,7 +38,7 @@ function anagram_easy() {
       hasBegun = true;
       createSession();
       storeTime();
-      display_anagram(list, iter);
+      display_anagram_easy(list, iter);
   } else { 
     // check if answer is correct
     let doc = document.getElementById('anagram');
@@ -41,7 +49,7 @@ function anagram_easy() {
     }
   }
   if (iter < totalCount) { // check if list is completed
-    display_anagram(list, iter);
+    display_anagram_easy(list, iter);
   } else {
     // test is complete reset values output complete content
     iter = 0;
@@ -56,33 +64,65 @@ function anagram_easy() {
 }
 
 function anagram_hard() {
-  let list = anagram_list_5;
+  let list = anagram_list_4;
   if (hasBegun == false) {
-    hasBegun = true;
-    storeTime();
-    display_anagram(list, iter);
-    } else { // hasBegun is true
-      let doc = document.getElementById('anagram');
-      var correct = (doc.value === list[Object.keys(list)[iter]]);
+      hasBegun = true;
+      createSession();
+      storeTime();
+      display_anagram_hard(list, iter);
+  } else { 
+    // check if answer is correct
+    let doc = document.getElementById('anagram');
+    var correct = (doc.value === list[Object.keys(list)[iter]]);
     if (correct) {
       storeTime();
       iter++;
     }
-  } 
-  if (iter < totalCount) {
-    display_anagram(list, iter);
   }
-  else {
+  if (iter < totalCount) { // check if list is completed
+    display_anagram_hard(list, iter);
+  } else {
+    // test is complete reset values output complete content
     iter = 0;
     hasBegun = false;
     id = localStorage.getItem('sessionId') + '_hard_anagram'
     save_startTimes_list(id, startTimes);
     let doc = document.getElementById('main');
-    content = '<p>You have completed this exercise. Thank You.</p><p>Please press the Start button. To continue.</p>';
-    content += '<button onclick="location.href=\'higher_or_lower.html\';">Start</button>';
+    content = '<p>You have completed this exercise. Thank You. Please press the Start button. To continue.</p>';
+    content += '<button onclick="location.href=\'higher_or_lower.html\';">Start</button>'; 
     doc.innerHTML = content;
   }
 }
+
+// function anagram_hard() {
+//   let list = anagram_list_5;
+//   if (hasBegun == false) {
+//     hasBegun = true;
+//     storeTime();
+//     display_anagram_hard(list, iter);
+//   } else { 
+//     // check if answer is correct
+//     let doc = document.getElementById('anagram');
+//     var correct = (doc.value === list[Object.keys(list)[iter]]);
+//     if (correct) {
+//       storeTime();
+//       iter++;
+//     }
+//   } 
+//   if (iter < totalCount) {
+//     display_anagram_hard(list, iter);
+//   }
+//   else {
+//     iter = 0;
+//     hasBegun = false;
+//     id = localStorage.getItem('sessionId') + '_hard_anagram'
+//     save_startTimes_list(id, startTimes);
+//     let doc = document.getElementById('main');
+//     content = '<p>You have completed this exercise. Thank You.</p><p>Please press the Start button. To continue.</p>';
+//     content += '<button onclick="location.href=\'higher_or_lower.html\';">Start</button>';
+//     doc.innerHTML = content;
+//   }
+// }
 
 const anagram_list_3 = {
   'how': 'who', 
