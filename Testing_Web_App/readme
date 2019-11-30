@@ -1,3 +1,9 @@
+11/26/2019 - 10:30 p.m.
+When building it is best to fully flesh out how things will work. 
+In this case fully deciding how tests will be measured and how 
+that data will be used, would be helpful. Mostly in controlling 
+"then we can do this and this". 
+
 11/13/2019 - 2:00 p.m.
 all four "tests" are complete with easy and hard versions. 
 The entire project is currently done in a "WET" (Write Everything Twice) style, 
@@ -7,9 +13,6 @@ styling should be considered if this is contuniued in the future.
 TODO: get backend that save and processes the collected timing data.
 TODO: send cues to another computer that can signal the actor and NAO
  
-
-
-
 
 11/8/2019 - 8:00 p.m.
 I put in the file folders for HTML, CSS, and the Javascript as well as 5 html files, 

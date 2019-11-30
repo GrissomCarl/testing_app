@@ -42,7 +42,7 @@ function storeTime() {
     var currentTime = new Date();
     var time = currentTime.getTime();
     startTimes.push(time);
-}
+};
 
 function save_startTimes_list(testName, timeList){
     if(storage) {
@@ -51,7 +51,11 @@ function save_startTimes_list(testName, timeList){
       }
     };
 
-function check_storage(){if(storage) {console.log('hello');}};
+function check_storage(){
+	if(storage) 
+		{console.log('hello');
+	}
+};
  
 function displayLocalStorage(){
 	let doc = document.getElementById('main');
@@ -65,4 +69,94 @@ function displayLocalStorage(){
 	}
 	content += "</ul>"
 	doc.innerHTML = content;
+};
+
+function sum(total, num){
+	return total + num;
 }
+
+function processTimedTest(list) {
+	let listLength = list.length;
+	let testTime = [];
+	for (let i = 1; i < listLength; i++) {
+		testTime.push((list[i] - list[i-1])/1000);
+	}
+	return testTime.reduce(sum);
+};
+
+function processSequenceTestEasy(list) {
+	return (list.match(/sl /g) || []).length;
+};
+
+function processSequenceTestHard(list) {
+	return (list.match(/ekvap /g) || []).length;
+};
+
+function processHighLowTestEasy(list) {
+	let list1 = [5, 9, 4, 13, 54, 6, 27, 11, 31, 7];
+    let list2 = [20, 1, 16, 3, 17, 19, 8, 29, 14, 100];
+	let correct = 0;
+	for (let i = 0; i < list.length; i++) {
+		if (list1[i] > list2[i]) {
+			if (list[i] == 'l') correct++;
+		} else {
+			if (list[i] == 'h') correct++;
+		}
+	}
+	return correct;
+};
+
+function processHighLowTestHard(list) {
+	let list1 = [5, 9, 4, 13, 54, 6, 27, 11, 31, 7];
+    let list2 = [4, 10, 5, 15, 55, 5, 29, 10, 30, 8];
+	let correct = 0;
+	for (let i = 0; i < list1.length; i++) {
+		if (list1[i] > list2[i]) {
+			if (list[i] == 'l') correct++;
+		} else {
+			if (list[i] == 'h') correct++;
+		}
+	}
+	return correct;
+};
+
+function createChart(data){
+	var ctx = document.getElementById('myChart').getContext('2d');
+	var myChart = new Chart(ctx, {
+		type: 'bar',
+		data: {
+			labels: ['Alone', 'w/ "Doll"', 'w/ Actor', 'w/ NAO'],
+			datasets: [{
+				label: 'Average time',
+				data: data,
+				backgroundColor: [
+					'rgba(255, 99, 132, 0.5)',
+					'rgba(54, 162, 235, 0.2)',
+					'rgba(255, 206, 86, 0.2)',
+					'rgba(75, 192, 192, 0.2)',
+					'rgba(153, 102, 255, 0.2)',
+					'rgba(255, 159, 64, 0.2)'
+				],
+				borderColor: [
+					'rgba(255, 99, 132, 1)',
+					'rgba(54, 162, 235, 1)',
+					'rgba(255, 206, 86, 1)',
+					'rgba(75, 192, 192, 1)',
+					'rgba(153, 102, 255, 1)',
+					'rgba(255, 159, 64, 1)'
+				],
+				borderWidth: 1
+			}]
+		},
+		options: {
+			scales: {
+				yAxes: [{
+					ticks: {
+						beginAtZero: true
+					}
+				}]
+			}
+		}
+	})
+};
+

@@ -4,18 +4,18 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="../node_modules/chart.js/dist/Chart.js"></script>
+    <script src="../Javascript/data.js"></script>
     <script src="../Javascript/function.js"></script>
-    <script src="../Javascript/anagram_solver_copy.js"></script>
 </head>
 
 <body>
     <div id='main'>
-            <button onclick="displayLocalStorage();">Display Local Storage</button>
-
-            
-        </div>
+        <button onclick="displayLocalStorage();">Display Local Storage</button>            
     </div>
-
+    <div id='canvas'>
+        <canvas id='myChart'></canvas>
+    </div>
 </body>
 
 </html>
